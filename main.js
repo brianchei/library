@@ -1,14 +1,17 @@
 const myLibrary = [];
 
-function Book(author, title, pages, year, read, cover) {
-    this.author = author;
-    this.title = title;
-    this.pages = pages;
-    this.year = year;
-    this.read = read;
-    this.cover = cover;
-    this.id = (crypto.randomUUID()).slice(1, 15);
+class Book {
+    constructor(author, title, pages, year, read, cover) {
+        this.author = author;
+        this.title = title;
+        this.pages = pages;
+        this.year = year;
+        this.read = read;
+        this.cover = cover;
+        this.id = (crypto.randomUUID()).slice(1, 15);
+    }
 }
+
 
 function addBookToLibrary(author, title, pages, year, read, cover) {
     let book = new Book(author, title, pages, year, read, cover)
